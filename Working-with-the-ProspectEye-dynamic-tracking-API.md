@@ -1,6 +1,8 @@
 # Working with the ProspectEye dynamic tracking API
 If you have a dynamic page where forms and / or inputs are inserted into the DOM after window.onLoad you can use our dynamic tracking API to make them trackable in ProspectEye. The same API can be used to track local clicks that does not render a page reload, a common usage pattern in single page applications. This is a short guide on how to accomplish that.
 
+**Near the bottom of this page you can find two example implementations, one for tracking forms and one for tracking clicks in a SPA.**
+
 ## A fair warning
 You should have a basic understanding of the DOM and of Javascript to be able to implement the dynamic tracking API properly. The examples given here are by now means exhaustive and you need to make sure that your Javascript will run on all platform and in all browsers that your site is intended for.
 
