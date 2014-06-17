@@ -179,4 +179,4 @@ var tracker = ProspectEye.callTracker({
 document.getElementsByTagName("head")[0].appendChild(tracker);
 ```
 
-We have written two more extensive examples on how to track forms and single page applications. See PAGE for these.
+We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE PROSPECTEYE DYNAMIC TRACKING API](https://github.com/ProspectEye/ProspectEye-Tracker-API/wiki/Working-with-the-ProspectEye-dynamic-tracking-API) for these.
