@@ -46,15 +46,19 @@ This code adds track.js to your site and enables you to call our API.
 
 Automatic form tracking
 --------------------
-There is the possibility to automatically track all emails written in any form on you website. To enable this contact your salesperson @ ProspectEye.
+ProspectEye can automatically track all emails written in any form on your website. To enable this contact your salesperson @ ProspectEye.
 
-In order to get a better overview of what kind of forms your visitors fill in you can give the forms a name in ProspectEye. Just add the attribute `data-formname="login"` or for example `data-formname="pricelist"`.
+In order to get a better overview of what forms you visitors use you can assign each, or specific, forms a name that will show in ProspectEye. All that you need to do is to make sure that all input fields meant for email addresses are of type "email". Most inputs are `type="text"`, you need to make sure that you have actually changed the type of all input fields that you want to track this way.
 
-This attribute must reside in the email-input of the form. Ex.
+To give the form at name, just add the attribute `data-formname`, or for example `data-formname="pricelist"`.
+
+A correct input field could look like this.
 
 ```
 <input type="email" name="email" data-formname="login"/>
 ```
+
+You can keep whatever other attributes you need on the tag - `class`, other `data-attributes` and whatever else you need. What is important is that the type is email and that the data-formname attribute is set.
 
 Dynamic tracking API
 ====================
