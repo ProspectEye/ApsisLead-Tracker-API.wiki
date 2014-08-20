@@ -144,7 +144,7 @@ API Call Examples
 
 Standard:
 
-`ProspectEye.callTracker({}, ProspectEye.kPEAppendScript, true, callback);`
+`ProspectEye.callTracker({}, ProspectEye.kPEAppendScript, true);`
 
 Custom:
 
