@@ -64,7 +64,7 @@ Dynamic tracking API
 ====================
 
 ### Function
-`ProspectEye.callTracker(jsonSettings, nAppendType, bShouldAppend)`
+`ProspectEye.callTracker(jsonSettings, nAppendType, bShouldAppend, callback)`
 
 ### Parameters
 `Param: jsonSettings = {}`
@@ -96,6 +96,8 @@ Optionals:
 `true` - The tracker is appended and called automatically
 
 `false` - The tracker is returned as a script-object or a iframe-object for you to append by yourself
+
+`Param: callback = function, Called when tracker has recieved data`
 
 ### PEData
 PEData is optional and can be sent with the tracker-call. PEData is user-based information that is picked up from
@@ -142,7 +144,7 @@ API Call Examples
 
 Standard:
 
-`ProspectEye.callTracker({}, ProspectEye.kPEAppendScript, true);`
+`ProspectEye.callTracker({}, ProspectEye.kPEAppendScript, true, callback);`
 
 Custom:
 
