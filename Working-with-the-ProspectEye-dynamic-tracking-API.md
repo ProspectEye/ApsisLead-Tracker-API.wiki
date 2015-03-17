@@ -4,7 +4,7 @@ If you have a dynamic page where forms and / or inputs are inserted into the DOM
 **Near the bottom of this page you can find two example implementations, one for tracking forms and one for tracking clicks in a SPA.**
 
 ## A fair warning
-You should have a basic understanding of the DOM and of Javascript to be able to implement the dynamic tracking API properly. The examples given here are by now means exhaustive and you need to make sure that your Javascript will run on all platform and in all browsers that your site is intended for.
+You should have a basic understanding of the DOM and of Javascript to be able to implement the dynamic tracking API properly. The examples given here are by no means exhaustive and you need to make sure that your Javascript will run on all platform and in all browsers that your site is targeted at.
 
 We will try to supply ample warnings where such are needed, but the responsibility of the actual implementation is yours.
 
@@ -15,7 +15,7 @@ To use the dynamic tracking API you need two things:
 - Permissions to add Javascript to your site
 
 ## HTML
-Let's assume that you have a form like the one below, which has been added to the DOM in some asyncronous way.
+Let's assume that you have a form like the one below, which has been added to the DOM in some asynchronous way.
 
 ```html
 <form name="formPricelist" id="formPricelist">
@@ -24,10 +24,10 @@ Let's assume that you have a form like the one below, which has been added to th
 </form>
 ```
 
-To be able to track this form you need to know when the user has completed it, normally this can be done by listening for the form.submit event.
+To be able to track this form you need to know when the user has completed it, this would normally be done by listening for the form.submit event.
 
 ## Javascript
-Here's the bit that you need to be careful with - the actual event listeners. These work differently across browsers and the example below will for example **not work in IE8 or lower**. There are ways to solve this, jQuery is a solid option for example, but you need to *make sure that you're code does that you intend it to, where you need it to*.
+Here's the bit that you need to be careful with - the actual event listeners. These work differently across browsers and the example below will for example **not work in IE8 or lower**. There are ways to solve this, jQuery is a solid option for example, but you need to *make sure that your code does what you intend it to do, where you intend to*.
 
 An eventlistener for the form above could look like this:
 
@@ -68,7 +68,7 @@ function callProspectEye(formName, email) {
 
 And that's it. When a user clicks the submit button, or submits the form in any other way, our function is called and the ProspectEye.callTracker method is invoked.
 
-More info about the options available to callTracker can be found over at [https://github.com/ProspectEye/ProspectEye-Tracker-API](https://github.com/ProspectEye/ProspectEye-Tracker-API).
+More info about the options available to callTracker can be found at [https://github.com/ProspectEye/ProspectEye-Tracker-API](https://github.com/ProspectEye/ProspectEye-Tracker-API).
 
 ## Code examples
 We have created two code examples:
@@ -77,7 +77,7 @@ We have created two code examples:
 * [Track local clicks (SPA style)](http://jsbin.com/kizelo/1/edit?html,js,output)
 
 ## DO NOT...
-A common mistake is to just inline the callTracker code, hence executing it on page load instead of on a given event. In other words, unless you know what you're doing you're code should not look like this:
+A common mistake is to just inline the callTracker code, hence executing it at page load instead of at a given event. In other words, unless you know what you're doing your code should **not** look like this:
 
 ```html
 <form name="formPricelist" id="formPricelist">
