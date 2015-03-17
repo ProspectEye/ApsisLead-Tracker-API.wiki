@@ -3,11 +3,11 @@ ProspectEye Tracker API
 
 **You need an active ProspectEye account to be able to use the API**
 
-This is a documentation for ProspectEye Tracker API and it's functions. This documentation is mostly adressed to web-admins and its main purpose is to explain how our tracker can be called from your javascript to be able to track dynamic webpages.
+This is a documentation for ProspectEye Tracker API and it's functions. This documentation is intended for web-developers and the main purpose is to explain how our tracker can be called from your site through javascript to be able to track dynamic webpages.
 
 Add the script to your footer
 --------------------
-First of all, to setup the API, you need to include our tracker script on your site. 
+First of all, you need to include our tracker script on your site in order to load our API.
 
 ```
 <script type="text/javascript">
@@ -21,17 +21,17 @@ First of all, to setup the API, you need to include our tracker script on your s
 
 `var psSite = "YOUR_SITE_CODE"; var psDynamicSite = true;`
 
-Be sure to put the correct site code in the variable `psSite` or your pageview won't be tracked correctly. If you have a dynamic webpage and don't want the tracker to be called automatically set `psDynamicSite = true`
+Make sure you replace `YOUR_SITE_CODE` in `psSite` with your own site code or your pageviews won't be tracked. If you have a dynamically generated webpage and you want to trigger pageviews yourself, just set `psDynamicSite = true` and we won't trigger a pageview on DOMReady/pageload.
 
 `var peJsHost = (("https:" == document.location.protocol) ? "https://" : "http://");`
 
-This code makes sure you want get any javascript warnings based on our protocol.
+This code makes sure you **don't** get any javascript warnings based on http/https mismatch.
 
 `document.write(unescape("%3Cscript src='" + peJsHost + "tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));`
 
 This code adds track.js to your site and enables you to call our API.
 
-### Async implementation
+### Asynchronous implementation
 
 ```
 <script type="text/javascript">
@@ -48,17 +48,17 @@ Automatic form tracking
 --------------------
 ProspectEye can automatically track all emails written in any form on your website. To enable this contact your salesperson @ ProspectEye.
 
-In order to get a better overview of what forms you visitors use you can assign each, or specific, forms a name that will show in ProspectEye. All that you need to do is to make sure that all input fields meant for email addresses are of type "email". Most inputs are `type="text"`, you need to make sure that you have actually changed the type of all input fields that you want to track this way.
+In order to get a better overview of what forms your visitors use you can assign each form a name that will show up in ProspectEye. For this to work you need to make sure all `<input>` fields where the user types in their email address is of the type `email`. In most cases input fields are of the type `text`, and you need to make sure you changed this to `email` on all intended fields for us to be able to track the form correctly.
 
 To give the form at name, just add the attribute `data-formname`, or for example `data-formname="pricelist"`.
 
-A correct input field could look like this.
+A correct input field for the users email could look like this.
 
 ```
 <input type="email" name="email" data-formname="login"/>
 ```
 
-You can keep whatever other attributes you need on the tag - `class`, other `data-attributes` and whatever else you need. What is important is that the type is email and that the data-formname attribute is set.
+You can keep whatever other attributes you need in the tag - `class`, other `data-attributes` and whatever else you need. The most important is that the type is `email` and that the `data-formname` attribute is set.
 
 Dynamic tracking API
 ====================
@@ -69,7 +69,7 @@ Dynamic tracking API
 ### Parameters
 `Param: jsonSettings = {}`
 
-Optionals:
+Optional settings:
 
 ```
 {
@@ -107,7 +107,7 @@ Types:
 
  - 'F' Forms
 
-Example 1: You have a form that lets user subscribe to a newsletter. In order to send along this information to the
+Example 1: You have a form that lets your users subscribe to a newsletter. In order to send this information to the
 tracker you extend the `jsonSettings` with the value `pedata`
 
 ```
@@ -122,10 +122,10 @@ tracker you extend the `jsonSettings` with the value `pedata`
 }
 ```
 
-`type` and `form_name` is standard fields. Between those you can put almost any key-pair of string-data. In this example
+`type` and `form_name` are standard fields and you can assign almost any key-pair of string-data. In this example
 we add the data `email: 'info@prospecteye.com'
 
-Example 2: You have a login on you webpage and wants to send along this information to be able to exclude login-customers
+Example 2: You have a login on your webpage and want to send this information to be able to exclude login-customers
 
 ```
 {
@@ -186,4 +186,4 @@ document.getElementsByTagName("head")[0].appendChild(tracker);
 ```
 
 ### Further examples
-We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE PROSPECTEYE DYNAMIC TRACKING API](https://github.com/ProspectEye/ProspectEye-Tracker-API/wiki/Working-with-the-ProspectEye-dynamic-tracking-API) for these.
+We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE PROSPECTEYE DYNAMIC TRACKING API](https://github.com/ProspectEye/ProspectEye-Tracker-API/wiki/Working-with-the-ProspectEye-dynamic-tracking-API) for the examples.
