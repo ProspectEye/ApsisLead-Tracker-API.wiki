@@ -12,8 +12,7 @@ First of all, you need to include our tracker script on your site in order to lo
 ```
 <script type="text/javascript">
   var psSite = "YOUR_SITE_ID"; var psDynamicSite = true;
-  var peJsHost = (("https:" == document.location.protocol) ? "https://" : "http://");
-  document.write(unescape("%3Cscript src='" + peJsHost + "tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));
+  document.write(unescape("%3Cscript src='https://tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));
 </script>
 ```
 
@@ -23,11 +22,7 @@ First of all, you need to include our tracker script on your site in order to lo
 
 Make sure you replace `YOUR_SITE_CODE` in `psSite` with your own site code or your pageviews won't be tracked. If you have a dynamically generated webpage and you want to trigger pageviews yourself, just set `psDynamicSite = true` and we won't trigger a pageview on DOMReady/pageload.
 
-`var peJsHost = (("https:" == document.location.protocol) ? "https://" : "http://");`
-
-This code makes sure you **don't** get any javascript warnings based on http/https mismatch.
-
-`document.write(unescape("%3Cscript src='" + peJsHost + "tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));`
+`document.write(unescape("%3Cscript src='https://tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));`
 
 This code adds track.js to your site and enables you to call our API.
 
@@ -38,7 +33,7 @@ This code adds track.js to your site and enables you to call our API.
     var psSite = "YOUR_SITE_CODE"; var psDynamicSite = true;
     (function() {
         var pe = document.createElement('script'); pe.type = 'text/javascript'; pe.async = true;
-    	pe.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + "tr.prospecteye.com/track.js";
+    	pe.src = "https://tr.prospecteye.com/track.js";
         var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(pe, s)
     })();
 </script>
