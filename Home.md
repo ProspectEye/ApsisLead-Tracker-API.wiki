@@ -1,9 +1,9 @@
 ProspectEye Tracker API
 =======================
 
-**You need an active ProspectEye account to be able to use the API**
+**You need an active ApsisLead account to be able to use the API**
 
-This is a documentation for ProspectEye Tracker API and it's functions. This documentation is intended for web-developers and the main purpose is to explain how our tracker can be called from your site through javascript to be able to track dynamic webpages.
+This is a documentation for ApsisLead Tracker API and it's functions. This documentation is intended for web-developers and the main purpose is to explain how our tracker can be called from your site through javascript to be able to track dynamic webpages.
 
 Add the script to your footer
 --------------------
@@ -11,8 +11,12 @@ First of all, you need to include our tracker script on your site in order to lo
 
 ```
 <script type="text/javascript">
-  var psSite = "YOUR_SITE_ID"; var psDynamicSite = true;
-  document.write(unescape("%3Cscript src='https://tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));
+    var psSite = "YOUR_SITE_ID"; var psDynamicSite = true;
+    (function() {
+        var AL = document.createElement('script'); AL.type = 'text/javascript'; AL.async = true;
+        AL.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + "tr.apsislead.com/al_v2.js";
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(AL, s)
+    })();
 </script>
 ```
 
@@ -22,28 +26,11 @@ First of all, you need to include our tracker script on your site in order to lo
 
 Make sure you replace `YOUR_SITE_CODE` in `psSite` with your own site code or your pageviews won't be tracked. If you have a dynamically generated webpage and you want to trigger pageviews yourself, just set `psDynamicSite = true` and we won't trigger a pageview on DOMReady/pageload.
 
-`document.write(unescape("%3Cscript src='https://tr.prospecteye.com/track.js' type='text/javascript'%3E%3C/script%3E"));`
-
-This code adds track.js to your site and enables you to call our API.
-
-### Asynchronous implementation
-
-```
-<script type="text/javascript">
-    var psSite = "YOUR_SITE_CODE"; var psDynamicSite = true;
-    (function() {
-        var pe = document.createElement('script'); pe.type = 'text/javascript'; pe.async = true;
-    	pe.src = "https://tr.prospecteye.com/track.js";
-        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(pe, s)
-    })();
-</script>
-```
-
 Automatic form tracking
 --------------------
-ProspectEye can automatically track all emails written in any form on your website. To enable this contact your salesperson @ ProspectEye.
+ApsisLead can automatically track all emails written in any form on your website. To enable this contact your salesperson @ ApsisLead.
 
-In order to get a better overview of what forms your visitors use you can assign each form a name that will show up in ProspectEye. For this to work you need to make sure all `<input>` fields where the user types in their email address is of the type `email`. In most cases input fields are of the type `text`, and you need to make sure you changed this to `email` on all intended fields for us to be able to track the form correctly.
+In order to get a better overview of what forms your visitors use you can assign each form a name that will show up in ApsisLead. For this to work you need to make sure all `<input>` fields where the user types in their email address is of the type `email`. In most cases input fields are of the type `text`, and you need to make sure you changed this to `email` on all intended fields for us to be able to track the form correctly.
 
 To give the form at name, just add the attribute `data-formname`, or for example `data-formname="pricelist"`.
 
@@ -59,7 +46,7 @@ Dynamic tracking API
 ====================
 
 ### Function
-`ProspectEye.callTracker(jsonSettings, nAppendType, bShouldAppend, callback)`
+`ApsisLead.callTracker(jsonSettings, nAppendType, bShouldAppend, callback)`
 
 ### Parameters
 `Param: jsonSettings = {}`
@@ -68,23 +55,23 @@ Optional settings:
 
 ```
 {
-  'url': 'Page Url',        //example http://www.prospecteye.com/index.php
-  'pagename': 'Page Title', //example ProspectEye Mainpage
-  'referer': 'Referer Url', //example http://www.google.se/q=prospecteye%20ab
+  'url': 'Page Url',        //example http://www.apsislead.com/index.php
+  'pagename': 'Page Title', //example ApsisLead Mainpage
+  'referer': 'Referer Url', //example http://www.google.se/q=apsislead%20ab
   'cookie': true|false,     //example Should the tracker set a cookie or not
   'pedata': {
     'type': 'F',
-    'email': 'info@prospecteye.com',
+    'email': 'info@apsislead.com',
     'form_name': 'Newsletter'
   }
 }
 ```
 
-`Param: nAppendType = ProspectEye.kPEAppendScript|ProspectEye.kPEAppendFrame`
+`Param: nAppendType = ApsisLead.kPEAppendScript|ApsisLead.kPEAppendFrame`
 
-`ProspectEye.kPEAppendScript` - This alternative appends the tracker as a script-call
+`ApsisLead.kPEAppendScript` - This alternative appends the tracker as a script-call
 
-`ProspectEye.kPEAppendFrame` - This alternative appends the tracker as a 1x1-pixel IFrame
+`ApsisLead.kPEAppendFrame` - This alternative appends the tracker as a 1x1-pixel IFrame
 
 `Param: bShouldAppend = true|false`
 
@@ -111,14 +98,14 @@ tracker you extend the `jsonSettings` with the value `pedata`
   ...
   pedata: {
     type: 'F',
-    email: 'info@prospecteye.com',
+    email: 'info@apsislead.com',
     form_name: 'Newsletter'
   }
 }
 ```
 
 `type` and `form_name` are standard fields and you can assign almost any key-pair of string-data. In this example
-we add the data `email: 'info@prospecteye.com'
+we add the data `email: 'info@apsislead.com'
 
 Example 2: You have a login on your webpage and want to send this information to be able to exclude login-customers
 
@@ -128,7 +115,7 @@ Example 2: You have a login on your webpage and want to send this information to
   ...
   pedata: {
     type: 'F',
-    username: 'info@prospecteye.com',
+    username: 'info@apsislead.com',
     form_name: 'Login'
   }
 }
@@ -139,46 +126,46 @@ API Call Examples
 
 Standard:
 
-`ProspectEye.callTracker({}, ProspectEye.kPEAppendScript, true);`
+`ApsisLead.callTracker({}, ApsisLead.kPEAppendScript, true);`
 
 Custom:
 
 ```
-ProspectEye.callTracker({
-  'url': 'http://www.prospecteye.com/index.php',
-  'pagename': 'ProspectEye Mainpage'
-}, ProspectEye.kPEAppendScript, true);
+ApsisLead.callTracker({
+  'url': 'http://www.apsislead.com/index.php',
+  'pagename': 'ApsisLead Mainpage'
+}, ApsisLead.kPEAppendScript, true);
 ```
 
 Custom (with formdata):
 
 ```
-ProspectEye.callTracker({
-  'url': 'http://www.prospecteye.com/index.php',
-  'pagename': 'ProspectEye Mainpage',
+ApsisLead.callTracker({
+  'url': 'http://www.apsislead.com/index.php',
+  'pagename': 'ApsisLead Mainpage',
   'pedata': {
     'type': 'F',
-    'email': 'info@prospecteye.com',
+    'email': 'info@apsislead.com',
     'form_name': 'Newsletter'
   }
-}, ProspectEye.kPEAppendScript, true);
+}, ApsisLead.kPEAppendScript, true);
 ```
 
 Custom (Append by yourself):
 
 ```
-var tracker = ProspectEye.callTracker({
-  'url': 'http://www.prospecteye.com/index.php',
-  'pagename': 'ProspectEye Mainpage',
+var tracker = ApsisLead.callTracker({
+  'url': 'http://www.apsislead.com/index.php',
+  'pagename': 'ApsisLead Mainpage',
   'pedata': {
     'type': 'F',
-    'email': 'info@prospecteye.com',
+    'email': 'info@apsislead.com',
     'form_name': 'Newsletter'
   }
-}, ProspectEye.kPEAppendScript, false);
+}, ApsisLead.kPEAppendScript, false);
 
 document.getElementsByTagName("head")[0].appendChild(tracker);
 ```
 
 ### Further examples
-We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE PROSPECTEYE DYNAMIC TRACKING API](https://github.com/ProspectEye/ProspectEye-Tracker-API/wiki/Working-with-the-ProspectEye-dynamic-tracking-API) for the examples.
+We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE ApsisLead DYNAMIC TRACKING API](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki/Working-with-the-ApsisLead-dynamic-tracking-API) for the examples.
