@@ -1,4 +1,4 @@
-ProspectEye Tracker API
+ApsisLead Tracker API
 =======================
 
 **You need an active ApsisLead account to be able to use the API**
