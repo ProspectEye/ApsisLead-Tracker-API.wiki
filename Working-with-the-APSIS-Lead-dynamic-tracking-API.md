@@ -1,5 +1,5 @@
-# Working with the ProspectEye dynamic tracking API
-If you have a dynamic page where forms and / or inputs are inserted into the DOM after window.onLoad you can use our dynamic tracking API to make them trackable in ProspectEye. The same API can be used to track local clicks that does not render a page reload, a common usage pattern in single page applications. This is a short guide on how to accomplish that.
+# Working with the APSIS Lead dynamic tracking API
+If you have a dynamic page where forms and / or inputs are inserted into the DOM after window.onLoad you can use our dynamic tracking API to make them trackable in APSIS Lead. The same API can be used to track local clicks that does not render a page reload, a common usage pattern in single page applications. This is a short guide on how to accomplish that.
 
 **Near the bottom of this page you can find two example implementations, one for tracking forms and one for tracking clicks in a SPA.**
 
@@ -11,7 +11,7 @@ We will try to supply ample warnings where such are needed, but the responsibili
 ## Prerequisites
 To use the dynamic tracking API you need two things:
 
-- The ProspectEye script implemented on your website.
+- The APSIS Lead script implemented on your website.
 - Permissions to add Javascript to your site
 
 ## HTML
@@ -68,7 +68,7 @@ function callProspectEye(formName, email) {
 
 And that's it. When a user clicks the submit button, or submits the form in any other way, our function is called and the ProspectEye.callTracker method is invoked.
 
-More info about the options available to callTracker can be found at [https://github.com/ProspectEye/ProspectEye-Tracker-API](https://github.com/ProspectEye/ProspectEye-Tracker-API).
+More info about the options available to callTracker can be found at [https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki).
 
 ## Code examples
 We have created two code examples:
@@ -102,4 +102,4 @@ ProspectEye.callTracker(
 </script>
 ```
 
-All this will accomplish is, at best, making a call to the ProspectEye tracker without any useful information.
+All this will accomplish is, at best, making a call to the APSIS Lead tracker without any useful information.
