@@ -1,9 +1,9 @@
-ApsisLead Tracker API
+Apsis Lead Tracker API
 =======================
 
-**You need an active ApsisLead account to be able to use the API**
+**You need an active Apsis Lead account to be able to use the API**
 
-This is a documentation for ApsisLead Tracker API and it's functions. This documentation is intended for web-developers and the main purpose is to explain how our tracker can be called from your site through javascript to be able to track dynamic webpages.
+This is a documentation for Apsis Lead Tracker API and it's functions. This documentation is intended for web-developers and the main purpose is to explain how our tracker can be called from your site through javascript to be able to track dynamic webpages.
 
 Add the script to your footer
 --------------------
@@ -11,13 +11,14 @@ First of all, you need to include our tracker script on your site in order to lo
 
 ```
 <script type="text/javascript">
-    var psSite = "YOUR_SITE_ID"; var psDynamicSite = true;
+    var psSite = "YOUR-ID";
     (function() {
         var AL = document.createElement('script'); AL.type = 'text/javascript'; AL.async = true;
         AL.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + "tr.apsislead.com/al_v2.js";
         var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(AL, s)
     })();
 </script>
+<noscript><img src="http://tr.apsislead.com/?id=YOUR-ID" style="border:0;display:none;"></noscript>
 ```
 
 ### Explanation
@@ -26,11 +27,11 @@ First of all, you need to include our tracker script on your site in order to lo
 
 Make sure you replace `YOUR_SITE_CODE` in `psSite` with your own site code or your pageviews won't be tracked. If you have a dynamically generated webpage and you want to trigger pageviews yourself, just set `psDynamicSite = true` and we won't trigger a pageview on DOMReady/pageload.
 
-Automatic form tracking
+Automatic form tracking (no longer supported)
 --------------------
-ApsisLead can automatically track all emails written in any form on your website. To enable this contact your salesperson @ ApsisLead.
+Apsis Lead can automatically track all emails written in any form on your website. To enable this contact your salesperson @ Apsis Lead.
 
-In order to get a better overview of what forms your visitors use you can assign each form a name that will show up in ApsisLead. For this to work you need to make sure all `<input>` fields where the user types in their email address is of the type `email`. In most cases input fields are of the type `text`, and you need to make sure you changed this to `email` on all intended fields for us to be able to track the form correctly.
+In order to get a better overview of what forms your visitors use you can assign each form a name that will show up in Apsis Lead. For this to work you need to make sure all `<input>` fields where the user types in their email address is of the type `email`. In most cases input fields are of the type `text`, and you need to make sure you changed this to `email` on all intended fields for us to be able to track the form correctly.
 
 To give the form at name, just add the attribute `data-formname`, or for example `data-formname="pricelist"`.
 
@@ -168,4 +169,4 @@ document.getElementsByTagName("head")[0].appendChild(tracker);
 ```
 
 ### Further examples
-We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE ApsisLead DYNAMIC TRACKING API](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki/Working-with-the-ApsisLead-dynamic-tracking-API) for the examples.
+We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE ApsisLead DYNAMIC TRACKING API](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki/Working-with-the-prospecteye-dynamic-tracking-API) for the examples.
