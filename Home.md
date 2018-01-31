@@ -169,4 +169,4 @@ document.getElementsByTagName("head")[0].appendChild(tracker);
 ```
 
 ### Further examples
-We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE ApsisLead DYNAMIC TRACKING API](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki/Working-with-the-prospecteye-dynamic-tracking-API) for the examples.
+We have written two more extensive examples on how to track forms and single page applications. See [WORKING WITH THE ApsisLead DYNAMIC TRACKING API](https://github.com/ProspectEye/ApsisLead-Tracker-API/wiki/Working-with-the-APSIS-Lead-dynamic-tracking-API) for the examples.
